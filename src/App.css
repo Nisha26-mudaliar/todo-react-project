@@ -1,0 +1,196 @@
+
+/* reset */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+
+/* PAGE root: theme classes define background and CSS vars */
+/*.page-root {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  transition: background .25s ease;
+  --accent: #2563eb;
+}*/
+/* Full-page wrapper */
+.page-root {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+
+
+/* theme backgrounds + accent variable */
+.page-root.theme-light { background: linear-gradient(180deg,#f3f6fb,#eef4ff); --accent: #2563eb; color: #111; }
+.page-root.theme-dark { background: linear-gradient(180deg,#0b1020,#111318); --accent: #65666b; color: #121213; }
+.page-root.theme-blue { background: linear-gradient(180deg,#e6f0ff,#dbeeff); --accent: #3a7bd5; color: #07203b; }
+.page-root.theme-pink { background: linear-gradient(180deg,#fff0f5,#ffeef7); --accent: #ff6fb1; color: #2a1220; }
+.page-root.theme-purple { background: linear-gradient(180deg,#f3e8ff,#efe0ff); --accent: #8b5cf6; color: #201434; }
+
+/* MENU BUTTON (fixed) */
+.menu-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 4000;
+  font-size: 22px;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* DRAWER - fixed left, high z-index, inner content clipped by overflow-y */
+.drawer{
+  position: fixed;
+  top: 0;
+  left: -320px;
+  width: 320px;
+  height: 100vh;
+  background: rgba(255,255,255,0.98);
+  box-shadow: 4px 0 40px rgba(0,0,0,0.12);
+  z-index: 5000;
+  transition: left .28s cubic-bezier(.2,.9,.2,1);
+  overflow-y: auto;          /* important: keeps inner content inside */
+  -webkit-overflow-scrolling: touch;
+}
+
+.drawer.open { left: 0; }
+
+.drawer-inner { padding: 20px; }
+
+/* Drawer close button (inside drawer) */
+.drawer-close {
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* color grid swatches */
+.color-grid { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+/* Theme swatch colors */
+.color-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.color-swatch.active {
+  border: 3px solid var(--accent);
+}
+
+/* individual colors */
+.sw-light  { background:#f3f3f3; }
+.sw-dark   { background:#222; }
+.sw-blue   { background:#3a7bd5; }
+.sw-pink   { background:#ff7eb3; }
+.sw-purple { background:#8b5cf6; }
+
+
+/* drawer filters */
+.drawer-filters { display:flex; gap:8px; flex-direction:column; margin-top:8px; }
+.drawer-filters button { padding:8px; border-radius:8px; border:1px solid #eee; background:#fff; cursor:pointer; text-align:left; }
+.drawer-filters button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+
+/* drawer clear */
+.drawer-clear { margin-top:12px; width:100%; padding:10px; border-radius:8px; border:none; background:#111; color:#fff; cursor:pointer; }
+
+/* overlay (below drawer but above content) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.28);
+  backdrop-filter: blur(4px);
+  z-index: 4500;
+}
+
+/* CENTERED CONTENT (always centered) */
+.content-area {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  position: relative;
+  z-index: 100;
+}
+
+.todo-card {
+  width: 100%;
+  max-width: 750px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+
+/* constrain inner content so inputs/lists don't stretch */
+.todo-inner { max-width: 760px; margin: 0 auto; }
+
+/* heading */
+.title { text-align:center; margin: 0 0 12px; }
+
+/* input row */
+.input-row { display:flex; gap:10px; }
+.input-row input {
+  flex:1;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,0.08);
+  outline:none;
+}
+.btn-add { padding:10px 16px; border-radius:10px; border:none; background:var(--accent); color:#fff; cursor:pointer; }
+
+/* filters under input */
+.filter-row { display:flex; gap:8px; margin-top:12px; justify-content:center; }
+.filter-row button { padding:8px 12px; border-radius:8px; border:1px solid #eee; background:#fff; cursor:pointer; }
+.filter-row button.active { background:var(--accent); color:#fff; }
+
+/* tasks list */
+.task-list { list-style:none; margin:16px 0 0; padding:0; }
+.task-row {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#fff; padding:10px 12px; border-radius:10px; margin-bottom:10px; border:1px solid rgba(0,0,0,0.04);
+}
+.task-left { display:flex; gap:10px; align-items:center; }
+.task-done { text-decoration:line-through; color:#6b7280; }
+
+/* delete */
+.delete-btn { background:#ef4444; color:#fff; border:none; padding:6px 10px; border-radius:8px; cursor:pointer; }
+
+/* empty placeholder */
+.empty { color:#6b7280; padding:10px; }
+
+/* toast (top of layers) */
+.toast {
+  position: fixed; bottom:20px; left:50%; transform:translateX(-50%);
+  background:#111; color:#fff; padding:10px 14px; border-radius:10px; z-index:6000;
+}
+.toast .undo { margin-left:10px; background:#fff; color:#111; border:none; padding:6px 8px; border-radius:6px; cursor:pointer; }
+
+/* responsive */
+@media (max-width:900px) {
+  .todo-inner { max-width:100%; padding:0 12px; }
+  .todo-card { padding:18px; border-radius:12px; }
+  .drawer { width:260px; left:-260px; }
+  .drawer.open { left:0; }
+}
